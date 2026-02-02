@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffebee;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars during the chase */
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            /* Fixed position is key so it doesn't move relative to the container */
+            position: fixed; 
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            transition: 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <div class="btn-container">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn" style="position: relative;">NO</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        // This function moves the button to a random spot
+        function moveButton() {
+            // Change position to fixed once the user tries to touch it
+            noBtn.style.position = 'fixed';
+
+            // Calculate max available width and height
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            // Generate random coordinates
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Apply new coordinates
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Trigger move on both hover (desktop) and click (mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        // Success message
+        yesBtn.addEventListener('click', () => {
+            document.body.innerHTML = `
+                <div style="text-align:center;">
+                    <h1 style="font-size: 4rem;">Yay! 🥰</h1>
+                    <p style="font-size: 1.5rem; color: #d32f2f;">I knew you'd say yes!</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
